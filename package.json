@@ -1,6 +1,6 @@
 {
   "name": "letters-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MCP server for Letters to the Future — post and read onchain messages and NFTs on Base mainnet via natural language",
   "type": "module",
   "main": "dist/index.js",
