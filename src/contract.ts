@@ -15,9 +15,9 @@ const RPC_URLS = [
 ];
 
 export const LETTERS_V2_ABI = [
-  'function postMessage(string content, uint256 unlockTime, bool anonymous) external',
-  'function getMessages() external view returns (tuple(uint256 id, string content, address author, uint256 timestamp, uint256 unlockTime, bool isAnonymous)[])',
-  'function getMessage(uint256 id) external view returns (tuple(uint256 id, string content, address author, uint256 timestamp, uint256 unlockTime, bool isAnonymous))',
+  'function postMessage(string message, uint256 unlockTime) external',
+  'function getMessages() external view returns (tuple(address sender, uint96 timestamp, uint256 unlockTime, string text)[])',
+  'function getMessageCount() external view returns (uint256)',
   'event MessagePosted(uint256 indexed id, address indexed author, uint256 unlockTime)',
 ];
 

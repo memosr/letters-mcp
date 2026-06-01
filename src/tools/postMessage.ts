@@ -12,8 +12,8 @@ export async function postMessage(
   unlockYears?: number,
   anonymous = false,
 ): Promise<{ txHash: string; messageId: string | null; unlockTime: string | null; anonymous: boolean }> {
-  if (content.length > 500) {
-    throw new Error(`Content is ${content.length} characters. Max allowed is 500.`);
+  if (content.length > 280) {
+    throw new Error(`Content is ${content.length} characters. Max allowed is 280.`);
   }
 
   const provider = await getProvider();
@@ -34,7 +34,7 @@ export async function postMessage(
       : 0n;
 
   const contract = lettersV2(provider);
-  const data = contract.interface.encodeFunctionData('postMessage', [content, unlockTime, anonymous]);
+  const data = contract.interface.encodeFunctionData('postMessage', [content, unlockTime]);
   const dataWithBuilder = appendBuilderCode(data);
 
   let tx: Awaited<ReturnType<typeof signer.sendTransaction>>;

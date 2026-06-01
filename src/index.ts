@@ -32,10 +32,6 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
             description:
               'Years from now until the message becomes publicly visible. Omit or set 0 for immediate visibility.',
           },
-          anonymous: {
-            type: 'boolean',
-            description: 'Post without revealing your address. Defaults to false.',
-          },
         },
         required: ['content'],
       },

@@ -4,13 +4,13 @@ export async function getMessageCount(): Promise<{ count: number }> {
   const provider = await getProvider();
   const contract = lettersV2(provider);
 
-  let messages: unknown[];
+  let count: bigint;
   try {
-    messages = await contract.getMessages();
+    count = await contract.getMessageCount();
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     throw new Error(`Failed to fetch message count: ${msg}`);
   }
 
-  return { count: (messages as unknown[]).length };
+  return { count: Number(count) };
 }
