@@ -1,0 +1,42 @@
+{
+  "name": "letters-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Letters to the Future — post and read onchain messages and NFTs on Base mainnet via natural language",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "letters-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "base",
+    "onchain",
+    "letters",
+    "nft",
+    "claude",
+    "ai-agent",
+    "time-capsule"
+  ],
+  "author": "memosr",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/memosr/letters-mcp"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "ethers": "^6.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
